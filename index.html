@@ -1,558 +1,297 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Инструкция по установке приложений — bosskin</title>
-<meta name="theme-color" content="#791b3b">
-<style>
-* {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-}
-html {
-    scroll-behavior: smooth;
-}
-body {
-    margin: 0;
-    background: #f5f5f7;
-    color: #111;
-    font-family: -apple-system, BlinkMacSystemFont,
-                 "SF Pro Display", "SF Pro Text",
-                 Arial, sans-serif;
-}
-.container {
-    max-width: 720px;
-    margin: auto;
-    padding: 18px 14px 60px;
-}
-.contacts {
-    background: #fff;
-    border-radius: 21px;
-    padding: 17px;
-    margin-bottom: 17px;
-    box-shadow: 0 4px 18px rgba(0,0,0,.05);
-    text-align: center;
-}
-.contacts-title {
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 12px;
-}
-.contacts-list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 9px;
-}
-.contact {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    color: #111;
-    background: #f2f2f7;
-    border-radius: 13px;
-    padding: 10px 13px;
-    font-size: 14px;
-    font-weight: 600;
-}
-.contact:active {
-    opacity: .7;
-}
-.hero {
-    text-align: center;
-    padding: 25px 8px 28px;
-}
-.logo {
-    width: 76px;
-    height: 76px;
-    border-radius: 23px;
-    background: #111;
-    color: #fff;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 0 auto 18px;
-    font-size: 37px;
-    box-shadow: 0 12px 30px rgba(0,0,0,.15);
-}
-.hero h1 {
-    margin: 0 0 10px;
-    font-size: 32px;
-    line-height: 1.15;
-    letter-spacing: -1px;
-}
-.hero p {
-    margin: 0;
-    color: #6e6e73;
-    font-size: 16px;
-    line-height: 1.5;
-}
-.notice {
-    background: #fff;
-    border-radius: 21px;
-    padding: 19px;
-    margin-bottom: 17px;
-    box-shadow: 0 4px 18px rgba(0,0,0,.05);
-}
-.notice-title {
-    font-size: 17px;
-    font-weight: 700;
-    margin-bottom: 7px;
-}
-.notice-text {
-    color: #6e6e73;
-    font-size: 15px;
-    line-height: 1.5;
-}
-.step {
-    background: #fff;
-    border-radius: 23px;
-    padding: 21px;
-    margin-bottom: 17px;
-    box-shadow: 0 4px 18px rgba(0,0,0,.05);
-}
-.number {
-    width: 39px;
-    height: 39px;
-    border-radius: 50%;
-    background: #111;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    margin-bottom: 15px;
-}
-.step h2 {
-    font-size: 22px;
-    line-height: 1.25;
-    margin: 0 0 9px;
-}
-.step p {
-    margin: 0;
-    color: #6e6e73;
-    font-size: 16px;
-    line-height: 1.55;
-}
-.step p + p {
-    margin-top: 12px;
-}
-.screenshot {
-    width: 100%;
-    max-width: 100%;
-    display: block;
-    margin: 20px auto 4px;
-    border-radius: 18px;
-    box-shadow: 0 8px 25px rgba(0,0,0,.13);
-    cursor: zoom-in;
-}
-.screenshot + .screenshot {
-    margin-top: 14px;
-}
-.account {
-    margin-top: 20px;
-}
-.data-box {
-    background: #f2f2f7;
-    border-radius: 15px;
-    padding: 13px;
-    margin-top: 10px;
-}
-.data-label {
-    font-size: 12px;
-    color: #6e6e73;
-    margin-bottom: 6px;
-}
-.data-line {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-.data-value {
-    flex: 1;
-    min-width: 0;
-    font-size: 15px;
-    font-weight: 600;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-.copy {
-    border: 0;
-    background: #111;
-    color: white;
-    border-radius: 10px;
-    padding: 9px 11px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-}
-.password {
-    filter: blur(5px);
-    transition: .2s;
-}
-.password.visible {
-    filter: none;
-}
-.show {
-    border: 0;
-    background: transparent;
-    color: #111;
-    font-size: 12px;
-    cursor: pointer;
-    white-space: nowrap;
-}
-.button {
-    display: block;
-    text-decoration: none;
-    text-align: center;
-    background: #111;
-    color: #fff;
-    padding: 16px;
-    border-radius: 16px;
-    margin-top: 18px;
-    font-size: 16px;
-    font-weight: 700;
-    transition: transform .15s ease, opacity .15s ease;
-}
-.button:active {
-    transform: scale(.98);
-    opacity: .8;
-}
-.warning {
-    background: #fff4d6;
-    border-radius: 15px;
-    padding: 15px;
-    margin-top: 16px;
-    font-size: 14px;
-    line-height: 1.5;
-}
-.finish {
-    text-align: center;
-    padding: 28px 12px 10px;
-}
-.finish-icon {
-    font-size: 42px;
-    margin-bottom: 10px;
-}
-.finish h2 {
-    margin: 0 0 8px;
-    font-size: 25px;
-}
-.finish p {
-    margin: 0;
-    color: #6e6e73;
-    line-height: 1.5;
-}
-.footer {
-    text-align: center;
-    color: #8e8e93;
-    font-size: 13px;
-    line-height: 1.5;
-    margin-top: 25px;
-}
-.viewer {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.94);
-    z-index: 9999;
-    align-items: center;
-    justify-content: center;
-    padding: 15px;
-}
-.viewer img {
-    max-width: 100%;
-    max-height: 95vh;
-    object-fit: contain;
-    border-radius: 12px;
-}
-.viewer.active {
-    display: flex;
-}
-.close {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    border: 0;
-    background: rgba(255,255,255,.9);
-    font-size: 23px;
-    z-index: 10000;
-}
-@media(max-width:500px) {
-    .hero h1 {
-        font-size: 29px;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#171317">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yUnOxijE/IDURMR2nczTUg/xZhspXE23wcFHV+H34Xg='; style-src 'unsafe-inline'; img-src https://bosskin.ru; base-uri 'none'; form-action 'none'">
+  <title>Активация приложения на iPhone и iPad — bosskin</title>
+  <link rel="icon" href="https://bosskin.ru/assets/favicon.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #fcf5f7;
+      --copy: #cfc0c8;
+      --accent: #f3aec9;
+      --line: #473540;
+      --panel: #251e24;
+      font: 100%/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      -webkit-text-size-adjust: 100%;
     }
-    .step {
-        padding: 19px;
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: radial-gradient(ellipse 66% 420px at 94% 0, #2b1c25, transparent), #171317;
     }
-    .screenshot {
-        border-radius: 15px;
+    main {
+      max-width: 820px;
+      margin: auto;
+      padding: max(42px, env(safe-area-inset-top)) 20px max(56px, env(safe-area-inset-bottom));
+      overflow-wrap: anywhere;
     }
-    .data-value {
-        font-size: 14px;
+    a { color: var(--accent); text-underline-offset: .2em }
+    a:focus-visible { outline: 3px solid #ffc8df; outline-offset: 3px }
+    .brand { display: inline-flex; vertical-align: top; font-size: 30px; text-decoration: none; color: var(--ink) }
+    .brand img { max-width: 100%; filter: brightness(0) invert(1); object-fit: contain; line-height: 1.15 }
+    nav, .links { display: flex; flex-wrap: wrap; gap: 10px }
+    nav { margin-top: 26px }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      text-align: center;
+      line-height: 1.35;
+      padding: 10px 15px;
+      color: var(--ink);
+      background: #392730;
+      border: 1px solid #70505f;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: .96rem;
+      font-weight: 600;
     }
-    .copy {
-        padding: 9px 9px;
+    nav .btn { font-weight: 500; font-size: .9rem }
+    .btn svg { width: 16px; height: 16px; flex: none }
+    .primary { background: #a4355c; border-color: #c25a7d; color: white; min-height: 48px }
+    .btn:hover { filter: brightness(1.15) }
+    .btn:active { filter: brightness(.9) }
+    h1, h2, p, figure { margin: 0 }
+    h1 { margin: 30px 0 18px; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; letter-spacing: -.042em }
+    h2 { font-size: clamp(1.25rem, 4vw, 1.5rem); line-height: 1.3; letter-spacing: -.025em }
+    p, figcaption { color: var(--copy) }
+    strong, b { color: var(--ink) }
+    .guide-step, .success, footer {
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      padding: clamp(18px, 4vw, 30px);
+      margin-top: 20px;
+      background: var(--panel);
+      scroll-margin-top: 16px;
     }
-}
-:root{color-scheme:light;--accent:#791b3b;--accent-dark:#59112b;--ink:#22171c;--muted:#71646a;--line:#eadce1;--bg:#f8f4f6}
-body{background:var(--bg);color:var(--ink)}
-.container{max-width:760px;padding:18px 14px 40px}
-.brandbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 3px 17px}
-.brand{font-size:27px;font-weight:850;letter-spacing:-1.6px;color:var(--accent-dark);text-decoration:none}
-.site-link{font-size:13px;font-weight:700;color:var(--accent);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.hero{background:linear-gradient(135deg,#461026,#8e284a);color:white;border-radius:26px;padding:30px 19px;margin-bottom:16px;text-align:left;box-shadow:0 10px 30px rgba(89,17,43,.13)}
-.hero h1{font-size:clamp(27px,6vw,36px);letter-spacing:-.8px}
-.hero p{color:#f3dfe7;max-width:550px}
-.hero-kicker{font-size:12px;letter-spacing:.11em;font-weight:700;color:#f4cbd9;margin-bottom:12px}
-.contacts,.notice,.step{border:1px solid var(--line);box-shadow:0 5px 18px rgba(74,21,42,.045);border-radius:22px}
-.contacts{text-align:left;padding:17px}
-.contacts-list{justify-content:flex-start}
-.contact{background:#f8eff3;color:var(--accent-dark);border:1px solid #efdee5}
-.number{background:var(--accent);border-radius:12px}
-.step h2{color:var(--ink)}
-.step p,.notice-text,.finish p{color:var(--muted)}
-.notice{border-left:4px solid var(--accent)}
-.button{background:var(--accent);color:white;min-height:48px}
-.warning{background:#f9edf2;color:#61213b;border:1px solid #eed9e2}
-.screenshot{cursor:default;max-width:360px;box-shadow:0 4px 16px rgba(38,16,25,.1)}
-.finish{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 18px}
-.footer a{color:var(--accent);font-weight:700;text-decoration:none}
-@media(max-width:500px){.hero{padding:25px 18px}.step{padding:17px}.contacts{padding:15px}.site-link{font-size:12px}}
-
-</style>
+    .guide-step:first-of-type { margin-top: 24px }
+    .guide-step > * + *, footer > * + * { margin-top: 14px }
+    .guide-screenshot { margin: 22px auto 0; text-align: center }
+    .screenshot-frame {
+      position: relative;
+      max-width: 336px;
+      margin: auto;
+      overflow: hidden;
+      border-radius: 18px;
+      box-shadow: 0 8px 26px #0003;
+    }
+    .screenshot-frame img { display: block; width: 100%; height: auto }
+    .screenshot-highlight {
+      position: absolute;
+      border: 3px solid #b73761; box-shadow: 0 0 0 2px #ffffffb3;
+      border-radius: 9px;
+      left: 4.5%;
+      width: 91%;
+      pointer-events: none;
+    }
+    .highlight-media { top: 78.3%; height: 5.6% }
+    .highlight-other { left: 17%; width: 66%; top: 59.1%; height: 5.5% }
+    .guide-tap-arrow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+    .guide-tap-arrow path { fill: none; stroke-linecap: round; stroke-linejoin: round }
+    .tap-arrow-halo { stroke: white; stroke-width: 22 }
+    .tap-arrow-line { stroke: #b31f54; stroke-width: 13 }
+    figcaption { max-width: 450px; margin: 14px auto 0; font-size: .93rem; line-height: 1.55 }
+    #code-from-order > * + *, #orders > * + * { margin-top: 14px }
+    .account { background: #1b151a; border: 1px solid var(--line); padding: 18px; border-radius: 14px; margin-top: 22px }
+    .account p { margin: 0 0 14px }
+    .success { padding-block: 18px; background: #21382f; color: #b4ebcf; border-color: #395e50 }
+    footer { background: linear-gradient(120deg, #392631, #291e27) }
+    footer .links a { flex: 1 1 175px }
+    .home { display: block; text-align: center; padding: 18px 0; margin-top: 12px }
+    @media (max-width: 540px) {
+      main { padding: max(26px, env(safe-area-inset-top)) 14px max(22px, env(safe-area-inset-bottom)) }
+      nav { margin-top: 20px; gap: 8px }
+      nav .btn { padding-inline: 12px }
+      h1 { margin: 24px 0 12px }
+      .guide-step, footer { margin-top: 14px }
+      .account { padding: 14px }
+      .links .btn { width: 100%; flex: auto }
+    }
+    @media (orientation: landscape) {
+      main { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)) }
+    }
+    [hidden] { display: none !important }
+    .account label { display: block; font-size: .9rem; color: var(--copy); margin: 14px 0 6px }
+    .credential { display: flex; align-items: stretch; background: #171217; border: 1px solid #77465b; border-radius: 12px }
+    .credential input {
+      color: white; font: inherit; background: none; border: none; padding: 10px 12px;
+      min-width: 0; width: 100%; text-overflow: ellipsis; border-radius: 10px;
+    }
+    button {
+      font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; color: var(--accent);
+      padding: 9px 12px; min-height: 44px; background: transparent; border: none; border-radius: 10px;
+    }
+    [data-copy] { background: #402734; border-radius: 0 10px 10px 0 }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 4px }
+    .actions button { padding-left: 0 }
+    #result { color: #b4ebcf; font-size: .88rem }
+    #notice { color: #ffc2d9 }
+    @media (max-width: 450px) {
+      .credential { flex-direction: column }
+      [data-copy] { border-radius: 0 0 10px 10px }
+    }
+  </style>
 </head>
 <body>
-<div class="container">
-<nav class="brandbar" aria-label="Основная навигация"><a class="brand" href="https://bosskin.ru/">bosskin</a><a class="site-link" href="https://bosskin.ru/">Перейти на сайт bosskin.ru</a></nav>
-<header class="hero">
-    <div class="hero-kicker">ИНСТРУКЦИЯ ДЛЯ IPHONE И IPAD</div>
-    <h1>Как установить приложения</h1>
-    <p>
-        Пошаговая инструкция для iPhone и iPad.
-        Пожалуйста, выполняйте все действия по порядку.
-    </p>
-</header>
-<!-- КОНТАКТЫ -->
-<div class="contacts">
-    <div class="contacts-title">
-        Контакты
-    </div>
-    <div class="contacts-list">
-        <a
-            class="contact"
-            href="https://t.me/vip_petroov"
-            target="_blank"
-            rel="noopener"
-        >
-            Telegram: @vip_petroov
-        </a>
-        <a
-            class="contact"
-            href="https://vk.com/vip.petroov"
-            target="_blank"
-            rel="noopener"
-        >
-            VK: vip.petroov
-        </a>
-        <a
-            class="contact"
-            href="tel:+79063417366"
-        >
-            Телефон: 8-906-341-73-66
-        </a>
-    </div>
-</div>
-
-<div class="notice">
-    <div class="notice-title">
-        Важно
-    </div>
-    <div class="notice-text">
-        Для установки сначала потребуется войти в
-        предоставленный Apple Account в разделе
-        «Контент и покупки». После установки нужных
-        приложений необходимо вернуться в свой аккаунт.
-    </div>
-</div>
-<!-- ШАГ 1 -->
-<section class="step">
-    <div class="number">1</div>
-    <h2>Откройте настройки iPhone или iPad</h2>
-    <p>
-        Откройте приложение «Настройки» на вашем
-        iPhone или iPad и нажмите на свой Apple Account
-        в верхней части экрана.
-    </p>
-    <img
-        class="screenshot" loading="lazy" decoding="async"
-        src="https://github.com/bosskin-pro/install-guide/releases/download/v1/IMG_8150.png"
-        alt="Шаг 1 — Настройки"
-    >
-</section>
-<!-- ШАГ 2 -->
-<section class="step">
-    <div class="number">2</div>
-    <h2>Откройте «Контент и покупки»</h2>
-    <p>
-        Найдите раздел «Контент и покупки».
-        <strong>Выйдите со своего аккаунта.</strong>
-    </p>
-    <img
-        class="screenshot" loading="lazy" decoding="async"
-        src="https://github.com/bosskin-pro/install-guide/releases/download/v1/IMG_8151.png"
-        alt="Шаг 2"
-    >
-    <img
-        class="screenshot" loading="lazy" decoding="async"
-        src="https://github.com/bosskin-pro/install-guide/releases/download/v1/IMG_8152.png"
-        alt="Шаг 2"
-    >
-    <img
-        class="screenshot" loading="lazy" decoding="async"
-        src="https://github.com/bosskin-pro/install-guide/releases/download/v1/IMG_8153.png"
-        alt="Шаг 2"
-    >
-</section>
-<!-- ШАГ 3 -->
-<section class="step">
-    <div class="number">3</div>
-    <h2>Введите данные аккаунта</h2>
-    <p>
-        Сначала выполните действия, показанные
-        на фотографиях ниже. После этого введите
-        данные предоставленного аккаунта.
-    </p>
-    <!-- ФОТОГРАФИИ -->
-    <img
-        class="screenshot" loading="lazy" decoding="async"
-        src="https://github.com/bosskin-pro/install-guide/releases/download/v1/IMG_8154.png"
-        alt="Шаг 3"
-    >
-    <img
-        class="screenshot" loading="lazy" decoding="async"
-        src="https://github.com/bosskin-pro/install-guide/releases/download/v1/IMG_8156.png"
-        alt="Шаг 3"
-    >
-    <img
-        class="screenshot" loading="lazy" decoding="async"
-        src="https://github.com/bosskin-pro/install-guide/releases/download/v1/IMG_8157.png"
-        alt="Шаг 3"
-    >
-    <img
-        class="screenshot" loading="lazy" decoding="async"
-        src="https://github.com/bosskin-pro/install-guide/releases/download/v1/IMG_8158.png"
-        alt="Шаг 3"
-    >
-    <div class="account">
-        <p>Используйте данные аккаунта, предоставленные специалистом или указанные в инструкции вашего оплаченного заказа на сайте bosskin.ru.</p>
-        <a class="button" href="https://bosskin.ru/">Перейти на bosskin.ru</a>
-    </div>
-    <div class="warning">
-        После ввода Apple ID и пароля потребуется
-        ввести <strong>6-значный код подтверждения</strong>.
-        Код подтверждения получите у специалиста в переписке или в инструкции своего заказа.
-        Введите полученный код в появившееся на экране поле.
-    </div>
-</section>
-<!-- ШАГ 4 -->
-<section class="step">
-    <div class="number">4</div>
-    <h2>Скачайте Boss of Bumper</h2>
-    <p>
-        После успешного входа откройте страницу
-        приложения Boss of Bumper: Bike Race
-        в App Store.
-    </p>
-    <p>
-        Нажмите кнопку загрузки и дождитесь полной
-        установки приложения на iPhone или iPad.
-    </p>
-    <a
-        class="button"
-        href="https://apps.apple.com/ru/app/boss-of-bumper-bike-race/id1485123371"
-    >
-         Открыть Boss of Bumper в App Store
+  <main>
+    <a class="brand" href="https://bosskin.ru/" aria-label="Сайт bosskin.ru">
+      <img src="https://bosskin.ru/assets/bosskin-logo.svg" alt="bosskin" width="142" height="36">
     </a>
-</section>
-<!-- ШАГ 5 -->
-<section class="step">
-    <div class="number">5</div>
-    <h2>Установите нужные приложения</h2>
-    <p>
-        После установки Boss of Bumper перейдите
-        по ссылкам, которые вам предоставили, или откройте свой оплаченный заказ на bosskin.ru.
-        Нажмите «Установить» и в открывшемся окне подтвердите установку.
-    </p>
-    <p>
-        После установки обязательно запустите
-        приложения и убедитесь, что они работают.
-    </p>
-    <div class="warning">
-        Установите и запустите все необходимые
-        приложения перед переходом к следующему шагу.
-    </div>
-</section>
-<!-- ШАГ 6 -->
-<section class="step">
-    <div class="number">6</div>
-    <h2>Вернитесь в свой аккаунт</h2>
-    <p>
-        После установки и запуска всех нужных приложений
-        откройте настройки вашего iPhone или iPad и перейдите:
-        <strong>Apple Account → Контент и покупки</strong>.
-    </p>
-    <p>
-        Выйдите из предоставленного аккаунта и войдите
-        обратно в свой собственный Apple Account.
-    </p>
-    <div class="warning">
-        Убедитесь, что после этого в разделе
-        «Контент и покупки» отображается именно ваш
-        собственный Apple Account.
-    </div>
-</section>
-<!-- ШАГ 7 -->
-<section class="step">
-    <div class="number">7</div>
-    <h2>Удалите Boss of Bumper</h2>
-    <p>
-        После возвращения в свой Apple Account найдите
-        приложение Boss of Bumper: Bike Race на экране
-        вашего iPhone или iPad.
-    </p>
-    <p>
-        Зажмите иконку приложения и выберите
-        <strong>«Удалить приложение»</strong>.
-    </p>
-    <div class="warning">
-        Готово! Нужные приложения установлены,
-        а ваш основной Apple Account снова используется
-        на iPhone или iPad.
-    </div>
-</section>
-<!-- ЗАВЕРШЕНИЕ -->
-<div class="finish">
-    
-    <h2>Всё готово!</h2>
-    <p>
-        Теперь можно пользоваться установленными
-        приложениями.
-    </p>
-    <a class="button" href="https://bosskin.ru/">Перейти на сайт bosskin.ru</a>
-</div>
-<div class="footer">
-    Инструкция по установке приложений<br>
-    Для iPhone и iPad<br><a href="https://bosskin.ru/">bosskin.ru</a>
-</div>
-</div>
-
+    <nav aria-label="Быстрые ссылки">
+      <a class="btn" href="https://bosskin.ru/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 6-6 6 6 6"/></svg>На bosskin.ru</a>
+      <a class="btn" href="#contacts">Контакты</a>
+    </nav>
+    <h1>Активация приложения</h1>
+    <p>Выполните эти действия на iPhone или iPad после установки приложения.</p>
+    <section class="guide-step">
+      <h2>1. Выйдите из «Контент и покупки»</h2>
+      <p>Откройте «Настройки», нажмите на своё имя и выберите «Контент и покупки». Выйдите из аккаунта только в этом разделе. Основной аккаунт iCloud оставьте подключённым.</p>
+      <figure class="guide-screenshot">
+        <div class="screenshot-frame">
+          <img src="https://bosskin.ru/guide-images/screenshots/account-bosskin.png?v=13" width="851" height="1849" alt="Страница Аккаунт Apple: раздел Контент и покупки выделен рамкой и указан стрелкой." loading="lazy" decoding="async">
+          <span class="screenshot-highlight highlight-media" aria-hidden="true"></span><svg class="guide-tap-arrow" viewBox="0 0 851 1849" aria-hidden="true" focusable="false"><path class="tap-arrow-halo" d="M 759 1320 C 654 1349 646 1432 716 1492 M 680 1479 L 716 1492 L 719 1454"/><path class="tap-arrow-line" d="M 759 1320 C 654 1349 646 1432 716 1492 M 680 1479 L 716 1492 L 719 1454"/></svg>
+        </div>
+        <figcaption>Откройте <b>«Контент и покупки»</b>, затем выберите «Выйти» и подтвердите выход.</figcaption>
+      </figure>
+    </section>
+    <section class="guide-step">
+      <h2>2. Войдите в аккаунт для активации</h2>
+      <p>Снова откройте «Контент и покупки». Если iPhone предложит продолжить с вашим аккаунтом, выберите «Не ваше имя?».</p>
+      <figure class="guide-screenshot">
+        <div class="screenshot-frame">
+          <img src="https://bosskin.ru/guide-images/screenshots/other-account-bosskin.png?v=13" width="851" height="1849" alt="В окне настройки Контента и покупок стрелка указывает на вторую кнопку Не bosskin." loading="lazy" decoding="async">
+          <span class="screenshot-highlight highlight-other" aria-hidden="true"></span><svg class="guide-tap-arrow" viewBox="0 0 851 1849" aria-hidden="true" focusable="false"><path class="tap-arrow-halo" d="M 763 1290 C 763 1195 694 1201 669 1140 M 699 1163 L 669 1140 L 653 1176"/><path class="tap-arrow-line" d="M 763 1290 C 763 1195 694 1201 669 1140 M 699 1163 L 669 1140 L 653 1176"/></svg>
+        </div>
+        <figcaption>Выберите <b>«Не ваше имя?»</b> — на примере «Не bosskin?». Затем введите Apple ID и пароль для активации.</figcaption>
+      </figure>
+      <div id="client" class="account" hidden>
+        <p>Скопируйте Apple ID и пароль по очереди. Введите их только в разделе «Контент и покупки».</p>
+        <label for="login">Apple ID</label>
+        <div class="credential">
+          <input type="text" id="login" readonly autocomplete="off" spellcheck="false">
+          <button type="button" data-copy="login" aria-label="Скопировать Apple ID">Скопировать</button>
+        </div>
+        <label for="password">Пароль</label>
+        <div class="credential">
+          <input type="password" id="password" readonly autocomplete="off" spellcheck="false">
+          <button type="button" data-copy="password" aria-label="Скопировать пароль">Скопировать</button>
+        </div>
+        <div class="actions">
+          <button type="button" id="reveal" aria-controls="password" aria-pressed="false">Показать пароль</button>
+          <span id="result" role="status"></span>
+        </div>
+      </div>
+      <p id="notice" role="status" hidden>Не удалось открыть данные. Проверьте, что ссылка скопирована полностью, и откройте её в Safari. Если это не помогло, <a href="#contacts">свяжитесь со специалистом</a>.</p>
+      <noscript><p>Чтобы увидеть данные по ссылке специалиста, включите JavaScript в браузере.</p></noscript>
+      <div id="orders">
+      <div class="account">
+        <p>Откройте данные в том браузере, в котором оформляли заказ. Скопируйте Apple ID и пароль по очереди и введите их в «Контент и покупки».</p>
+        <div class="links">
+          <a class="btn primary" href="https://bosskin.ru/guide.html#activation-login">Открыть Apple ID и пароль</a>
+          <a class="btn" href="https://bosskin.ru/?orders=1">Мои заказы</a>
+        </div>
+      </div>
+      <p>Если заказов несколько, откройте нужный в разделе «Мои заказы» и нажмите «Инструкция по активации». Если оформляли установку в переписке, используйте данные от <a href="#contacts">специалиста</a>.</p>
+      </div>
+    </section>
+    <section class="guide-step">
+      <h2>3. Введите код из 6 цифр</h2>
+      <p id="code-from-chat" hidden>Когда устройство запросит код подтверждения, напишите специалисту в переписке, где получили ссылку. Введите полученные шесть цифр в окне входа на устройстве.</p>
+      <div id="code-from-order">
+      <p>Когда устройство запросит подтверждение входа, откройте инструкцию в заказе на bosskin.ru. Код появится там автоматически в течение минуты. Обновлять страницу не нужно.</p>
+      <p>Если код не появился или вы получили инструкцию в переписке, напишите специалисту.</p>
+      <div class="links">
+        <a class="btn primary" href="https://bosskin.ru/guide.html#activation-code">Открыть код подтверждения</a>
+      </div>
+      </div>
+      <div class="links">
+        <a class="btn" href="https://t.me/vip_petroov" target="_blank" rel="noopener noreferrer">Написать специалисту</a>
+      </div>
+    </section>
+    <section class="guide-step">
+      <h2>4. Откройте установленные приложения</h2>
+      <p>Запустите каждое приложение и убедитесь, что оно открывается. Если в инструкции к вашему заказу есть отдельная кнопка активации, нажмите её и подтвердите запуск.</p>
+    </section>
+    <section class="guide-step">
+      <h2>5. Вернитесь в свой аккаунт</h2>
+      <p>Откройте «Настройки» → ваше имя → «Контент и покупки». Выйдите из аккаунта для активации и войдите в свой. Проверьте, что в этом разделе снова указан ваш Apple ID.</p>
+    </section>
+    <div class="success"><strong>Готово!</strong> Теперь можно пользоваться приложениями.</div>
+    <footer id="contacts">
+      <h2>Поможем с активацией</h2>
+      <p>Если возникли вопросы, напишите или позвоните специалисту.</p>
+      <div class="links">
+        <a class="btn" href="https://t.me/vip_petroov" target="_blank" rel="noopener noreferrer">Telegram @vip_petroov</a>
+        <a class="btn" href="https://vk.com/vip.petroov" target="_blank" rel="noopener noreferrer">VK vip.petroov</a>
+        <a class="btn" href="tel:+79063417366">8-906-341-73-66</a>
+      </div>
+    </footer>
+    <a class="home" href="https://bosskin.ru/">Перейти на сайт bosskin.ru</a>
+  </main>
+  <script>
+    'use strict';
+    (async () => {
+      // Only a private invitation contains the decryption key. Never send it to a server.
+      const fragment = location.hash;
+      window.addEventListener('hashchange', () => {
+        if (location.hash.startsWith('#access=') && location.hash !== fragment) location.reload();
+      });
+      if (!fragment.startsWith('#access=')) return;
+      const byId = id => document.getElementById(id);
+      const login = byId('login');
+      const password = byId('password');
+      const reveal = byId('reveal');
+      const result = byId('result');
+      const decode = value => Uint8Array.from(atob(value.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+      try {
+        if (!/^#access=[A-Za-z0-9_-]{43}$/.test(fragment)) throw new Error();
+        const key = await crypto.subtle.importKey('raw', decode(fragment.slice(8)), 'AES-GCM', false, ['decrypt']);
+        const payload = decode('lO0Hhx/ggunOwN/K1l7nUHxOej+2/Rr6FjF/SsF13+n7w4kBKWRuADfG9ZvMPY7bye25lSpY0v3JPkkOIBb3tgSGRSBbZA==');
+        const data = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: payload.slice(0, 12) }, key, payload.slice(12));
+        [login.value, password.value] = JSON.parse(new TextDecoder().decode(data));
+      } catch {
+        byId('notice').hidden = false;
+        return;
+      }
+      function show(visible) {
+        password.type = visible ? 'text' : 'password';
+        reveal.setAttribute('aria-pressed', String(visible));
+        reveal.textContent = visible ? 'Скрыть пароль' : 'Показать пароль';
+      }
+      reveal.onclick = () => show(password.type === 'password');
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          show(false);
+          result.textContent = '';
+        }
+      });
+      for (const button of document.querySelectorAll('[data-copy]')) {
+        button.onclick = async () => {
+          const field = byId(button.dataset.copy);
+          try {
+            await navigator.clipboard.writeText(field.value);
+            result.textContent = field === login ? 'Apple ID скопирован' : 'Пароль скопирован';
+          } catch {
+            if (field === password) show(true);
+            field.focus();
+            field.select();
+            result.textContent = 'Нажмите на выделенный текст и выберите «Скопировать».';
+          }
+        };
+      }
+      byId('orders').hidden = true;
+      byId('client').hidden = false;
+      byId('code-from-order').hidden = true;
+      byId('code-from-chat').hidden = false;
+    })();
+  </script>
 </body>
 </html>
