@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Инструкция по установке</title>
+<title>Инструкция по установке приложений — bosskin</title>
+<meta name="theme-color" content="#791b3b">
 <style>
 * {
     box-sizing: border-box;
@@ -301,14 +302,48 @@ body {
         padding: 9px 9px;
     }
 }
+:root{color-scheme:light;--accent:#791b3b;--accent-dark:#59112b;--ink:#22171c;--muted:#71646a;--line:#eadce1;--bg:#f8f4f6}
+body{background:var(--bg);color:var(--ink)}
+.container{max-width:760px;padding:18px 14px 40px}
+.brandbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 3px 17px}
+.brand{font-size:27px;font-weight:850;letter-spacing:-1.6px;color:var(--accent-dark);text-decoration:none}
+.site-link{font-size:13px;font-weight:700;color:var(--accent);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.hero{background:linear-gradient(135deg,#461026,#8e284a);color:white;border-radius:26px;padding:30px 19px;margin-bottom:16px;text-align:left;box-shadow:0 10px 30px rgba(89,17,43,.13)}
+.hero h1{font-size:clamp(27px,6vw,36px);letter-spacing:-.8px}
+.hero p{color:#f3dfe7;max-width:550px}
+.hero-kicker{font-size:12px;letter-spacing:.11em;font-weight:700;color:#f4cbd9;margin-bottom:12px}
+.contacts,.notice,.step{border:1px solid var(--line);box-shadow:0 5px 18px rgba(74,21,42,.045);border-radius:22px}
+.contacts{text-align:left;padding:17px}
+.contacts-list{justify-content:flex-start}
+.contact{background:#f8eff3;color:var(--accent-dark);border:1px solid #efdee5}
+.number{background:var(--accent);border-radius:12px}
+.step h2{color:var(--ink)}
+.step p,.notice-text,.finish p{color:var(--muted)}
+.notice{border-left:4px solid var(--accent)}
+.button{background:var(--accent);color:white;min-height:48px}
+.warning{background:#f9edf2;color:#61213b;border:1px solid #eed9e2}
+.screenshot{cursor:default;max-width:360px;box-shadow:0 4px 16px rgba(38,16,25,.1)}
+.finish{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 18px}
+.footer a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:500px){.hero{padding:25px 18px}.step{padding:17px}.contacts{padding:15px}.site-link{font-size:12px}}
+
 </style>
 </head>
 <body>
 <div class="container">
+<nav class="brandbar" aria-label="Основная навигация"><a class="brand" href="https://bosskin.ru/">bosskin</a><a class="site-link" href="https://bosskin.ru/">Перейти на сайт bosskin.ru</a></nav>
+<header class="hero">
+    <div class="hero-kicker">ИНСТРУКЦИЯ ДЛЯ IPHONE И IPAD</div>
+    <h1>Как установить приложения</h1>
+    <p>
+        Пошаговая инструкция для iPhone и iPad.
+        Пожалуйста, выполняйте все действия по порядку.
+    </p>
+</header>
 <!-- КОНТАКТЫ -->
 <div class="contacts">
     <div class="contacts-title">
-        📞 Связь
+        Контакты
     </div>
     <div class="contacts-list">
         <a
@@ -335,17 +370,10 @@ body {
         </a>
     </div>
 </div>
-<header class="hero">
-    <div class="logo">📱</div>
-    <h1>Как установить приложения</h1>
-    <p>
-        Пошаговая инструкция для iPhone и iPad.
-        Пожалуйста, выполняйте все действия по порядку.
-    </p>
-</header>
+
 <div class="notice">
     <div class="notice-title">
-        ⚠️ Важно
+        Важно
     </div>
     <div class="notice-text">
         Для установки сначала потребуется войти в
@@ -364,10 +392,9 @@ body {
         в верхней части экрана.
     </p>
     <img
-        class="screenshot"
+        class="screenshot" loading="lazy" decoding="async"
         src="https://github.com/bosskin-pro/install-guide/releases/download/v1/IMG_8150.png"
         alt="Шаг 1 — Настройки"
-        onclick="openImage(this.src)"
     >
 </section>
 <!-- ШАГ 2 -->
@@ -379,22 +406,19 @@ body {
         <strong>Выйдите со своего аккаунта.</strong>
     </p>
     <img
-        class="screenshot"
+        class="screenshot" loading="lazy" decoding="async"
         src="https://github.com/bosskin-pro/install-guide/releases/download/v1/IMG_8151.png"
         alt="Шаг 2"
-        onclick="openImage(this.src)"
     >
     <img
-        class="screenshot"
+        class="screenshot" loading="lazy" decoding="async"
         src="https://github.com/bosskin-pro/install-guide/releases/download/v1/IMG_8152.png"
         alt="Шаг 2"
-        onclick="openImage(this.src)"
     >
     <img
-        class="screenshot"
+        class="screenshot" loading="lazy" decoding="async"
         src="https://github.com/bosskin-pro/install-guide/releases/download/v1/IMG_8153.png"
         alt="Шаг 2"
-        onclick="openImage(this.src)"
     >
 </section>
 <!-- ШАГ 3 -->
@@ -408,77 +432,33 @@ body {
     </p>
     <!-- ФОТОГРАФИИ -->
     <img
-        class="screenshot"
+        class="screenshot" loading="lazy" decoding="async"
         src="https://github.com/bosskin-pro/install-guide/releases/download/v1/IMG_8154.png"
         alt="Шаг 3"
-        onclick="openImage(this.src)"
     >
     <img
-        class="screenshot"
+        class="screenshot" loading="lazy" decoding="async"
         src="https://github.com/bosskin-pro/install-guide/releases/download/v1/IMG_8156.png"
         alt="Шаг 3"
-        onclick="openImage(this.src)"
     >
     <img
-        class="screenshot"
+        class="screenshot" loading="lazy" decoding="async"
         src="https://github.com/bosskin-pro/install-guide/releases/download/v1/IMG_8157.png"
         alt="Шаг 3"
-        onclick="openImage(this.src)"
     >
     <img
-        class="screenshot"
+        class="screenshot" loading="lazy" decoding="async"
         src="https://github.com/bosskin-pro/install-guide/releases/download/v1/IMG_8158.png"
         alt="Шаг 3"
-        onclick="openImage(this.src)"
     >
-    <!-- ДАННЫЕ АККАУНТА -->
     <div class="account">
-        <div class="data-box">
-            <div class="data-label">
-                Apple ID
-            </div>
-            <div class="data-line">
-                <div class="data-value">
-                    vip.petroov@icloud.com
-                </div>
-                <button
-                    class="copy"
-                    onclick="copyText('vip.petroov@icloud.com', this)"
-                >
-                    Скопировать
-                </button>
-            </div>
-        </div>
-        <div class="data-box">
-            <div class="data-label">
-                Пароль
-            </div>
-            <div class="data-line">
-                <div
-                    class="data-value password"
-                    id="password"
-                >
-                    ••••••••••••••••
-                </div>
-                <button
-                    class="show"
-                    onclick="togglePassword()"
-                >
-                    Показать
-                </button>
-                <button
-                    class="copy"
-                    onclick="copyPassword(this)"
-                >
-                    Скопировать
-                </button>
-            </div>
-        </div>
+        <p>Используйте данные аккаунта, предоставленные специалистом или указанные в инструкции вашего оплаченного заказа на сайте bosskin.ru.</p>
+        <a class="button" href="https://bosskin.ru/">Перейти на bosskin.ru</a>
     </div>
     <div class="warning">
-        🔐 После ввода Apple ID и пароля потребуется
+        После ввода Apple ID и пароля потребуется
         ввести <strong>6-значный код подтверждения</strong>.
-        Код подтверждения я отправлю вам в переписке.
+        Код подтверждения получите у специалиста в переписке или в инструкции своего заказа.
         Введите полученный код в появившееся на экране поле.
     </div>
 </section>
@@ -508,15 +488,15 @@ body {
     <h2>Установите нужные приложения</h2>
     <p>
         После установки Boss of Bumper перейдите
-        по ссылкам, которые вам скинули и установите
-        необходимые вам приложения.
+        по ссылкам, которые вам предоставили, или откройте свой оплаченный заказ на bosskin.ru.
+        Нажмите «Установить» и в открывшемся окне подтвердите установку.
     </p>
     <p>
         После установки обязательно запустите
         приложения и убедитесь, что они работают.
     </p>
     <div class="warning">
-        📦 Установите и запустите все необходимые
+        Установите и запустите все необходимые
         приложения перед переходом к следующему шагу.
     </div>
 </section>
@@ -534,7 +514,7 @@ body {
         обратно в свой собственный Apple Account.
     </p>
     <div class="warning">
-        👤 Убедитесь, что после этого в разделе
+        Убедитесь, что после этого в разделе
         «Контент и покупки» отображается именно ваш
         собственный Apple Account.
     </div>
@@ -553,92 +533,26 @@ body {
         <strong>«Удалить приложение»</strong>.
     </p>
     <div class="warning">
-        ✅ Готово! Нужные приложения установлены,
+        Готово! Нужные приложения установлены,
         а ваш основной Apple Account снова используется
         на iPhone или iPad.
     </div>
 </section>
 <!-- ЗАВЕРШЕНИЕ -->
 <div class="finish">
-    <div class="finish-icon">🎉</div>
+    
     <h2>Всё готово!</h2>
     <p>
         Теперь можно пользоваться установленными
         приложениями.
     </p>
+    <a class="button" href="https://bosskin.ru/">Перейти на сайт bosskin.ru</a>
 </div>
 <div class="footer">
     Инструкция по установке приложений<br>
-    Для iPhone и iPad
+    Для iPhone и iPad<br><a href="https://bosskin.ru/">bosskin.ru</a>
 </div>
 </div>
-<!-- ПРОСМОТР ФОТО -->
-<div
-    class="viewer"
-    id="viewer"
-    onclick="closeImage()"
->
-    <button
-        class="close"
-        onclick="closeImage()"
-    >
-        ×
-    </button>
-    <img
-        id="viewerImage"
-        src=""
-        alt="Изображение"
-    >
-</div>
-<script>
-/* ПАРОЛЬ */
-const APP_PASSWORD = "70635964ALEx";
-/* ПОКАЗАТЬ / СКРЫТЬ ПАРОЛЬ */
-let passwordVisible = false;
-function togglePassword() {
-    const field =
-        document.getElementById("password");
-    passwordVisible = !passwordVisible;
-    if (passwordVisible) {
-        field.textContent = APP_PASSWORD;
-        field.classList.add("visible");
-    } else {
-        field.textContent = "••••••••••••••••";
-        field.classList.remove("visible");
-    }
-}
-/* КОПИРОВАТЬ ПАРОЛЬ */
-function copyPassword(button) {
-    navigator.clipboard.writeText(APP_PASSWORD);
-    const oldText = button.textContent;
-    button.textContent = "Скопировано ✓";
-    setTimeout(function() {
-        button.textContent = oldText;
-    }, 1500);
-}
-/* КОПИРОВАТЬ APPLE ID */
-function copyText(text, button) {
-    navigator.clipboard.writeText(text);
-    const oldText = button.textContent;
-    button.textContent = "Скопировано ✓";
-    setTimeout(function() {
-        button.textContent = oldText;
-    }, 1500);
-}
-/* ПРОСМОТР ФОТО */
-function openImage(src) {
-    const viewer =
-        document.getElementById("viewer");
-    const image =
-        document.getElementById("viewerImage");
-    image.src = src;
-    viewer.classList.add("active");
-}
-function closeImage() {
-    document
-        .getElementById("viewer")
-        .classList.remove("active");
-}
-</script>
+
 </body>
 </html>
